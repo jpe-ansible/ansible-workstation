@@ -1,0 +1,39 @@
+---
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: '^\.github/(aw/|workflows/(.*\.lock\.yml|agentics-maintenance\.yml))|roles/.*/templates/'
+      - id: end-of-file-fixer
+        exclude: '^\.github/(aw/|workflows/(.*\.lock\.yml|agentics-maintenance\.yml))'
+      - id: check-yaml
+        args: [--unsafe]
+        exclude: '^\.github/(aw/|workflows/(.*\.lock\.yml|agentics-maintenance\.yml))'
+      - id: check-added-large-files
+
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.38.0
+    hooks:
+      - id: yamllint
+        args: [-c, .yamllint]
+
+  # markdownlint-cli2, not markdownlint-cli: the repo's canonical markdown
+  # config is .markdownlint-cli2.yaml (auto-discovered; line_length 160 +
+  # CHANGELOG.md in its `ignores`). The previous markdownlint-cli hook pointed
+  # at a .markdownlint.json that does not exist, so it linted with built-in
+  # defaults (line_length 80) and failed on files the canonical config passes.
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: v0.25.0
+    hooks:
+      - id: markdownlint-cli2
+
+  - repo: local
+    hooks:
+      - id: no-old-secret-mounts
+        name: Reject literal old OpenBao mount paths
+        language: pygrep
+        entry: >-
+          engine_mount_point:\s*["']?(secret|secrets-external)["']?\s*$|secret/(data/|metadata/)?(apps|platform|infrastructure)/|secrets-external/
+        files: \.(ya?ml|j2|py|sh|md)$
+        exclude: '^\.pre-commit-config\.yaml$'
