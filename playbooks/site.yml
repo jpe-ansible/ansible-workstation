@@ -1,0 +1,13 @@
+---
+- name: Load infrastructure inventory
+  ansible.builtin.import_playbook: ../inventory/load_tofu.yml
+
+# The workstations read this profile from OpenBao. It holds no secret, only the path of one.
+- name: Publish the connection profile of the workstations
+  hosts: localhost
+  become: false
+  gather_facts: false
+  tags: [workstation_connections]
+
+  roles:
+    - role: jacobpevans.platform.workstation_connections

@@ -1,0 +1,11 @@
+{
+  "workstation_connections": {
+    "proxman": {
+      "url": "https://cluster.example.test",
+      "type": "pve",
+      "auth_method": "traditional",
+      "credential_mount": "secret",
+      "credential_path": "apps/cluster-client"
+    }
+  }
+}
