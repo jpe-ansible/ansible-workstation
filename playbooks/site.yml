@@ -11,3 +11,25 @@
 
   roles:
     - role: jacobpevans.platform.workstation_connections
+
+- name: Configure Windows VDI baseline (RDP)
+  hosts: windows_group
+  become: false
+  gather_facts: false
+  ignore_unreachable: true
+  tags:
+    - windows
+    - vdi
+  roles:
+    - role: jacobpevans.platform.windows_baseline
+
+- name: Preserve internal routes on VDI guests running a VPN client
+  hosts: vdi_group
+  become: false
+  gather_facts: false
+  ignore_unreachable: true
+  tags:
+    - vdi
+    - vdi-routes
+  roles:
+    - role: jacobpevans.platform.vdi_local_routes
