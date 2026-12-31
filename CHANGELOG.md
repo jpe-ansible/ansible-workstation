@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/jpe-ansible/ansible-workstation/compare/v0.1.0...v0.1.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **ansible:** read host facts in every run ([#5](https://github.com/jpe-ansible/ansible-workstation/issues/5)) ([aa7a8ab](https://github.com/jpe-ansible/ansible-workstation/commit/aa7a8abdf67e9612ed50c61d732fc4930f1315d4))
+
 ## 0.1.0 (2026-12-29)
 
 
