@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/jpe-ansible/ansible-workstation/compare/v0.1.1...v0.2.0) (2027-01-02)
+
+
+### Features
+
+* **workstation:** recover the workstation from this repository ([#7](https://github.com/jpe-ansible/ansible-workstation/issues/7)) ([7a77047](https://github.com/jpe-ansible/ansible-workstation/commit/7a770470927544aa6e4c24269ad1b1c2fef1baeb))
+
 ## [0.1.1](https://github.com/jpe-ansible/ansible-workstation/compare/v0.1.0...v0.1.1) (2026-12-31)
 
 
