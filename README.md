@@ -11,6 +11,7 @@ Ansible configuration for homelab workstations. This repository holds the playbo
 ## Layout
 
 - `playbooks/site.yml`: every play of the group. One play: `--tags <tag>`.
+- `playbooks/workstation-recovery.yml`: started only on demand, never by `site.yml`.
 - `inventory/`: the loader of the published inventory. It comes from `homelab-contracts`.
 - `requirements.yml`: the collections and their versions.
 
@@ -25,6 +26,9 @@ nix develop --command ansible-galaxy collection install -r requirements.yml -p .
 ## Usage
 
 Semaphore runs this repository with the template `workstation-connections`. For a dry run, start it with `--check --diff`.
+
+The template `workstation-recovery` runs `playbooks/workstation-recovery.yml`.
+It recovers the always-on workstation when it starts no new programs and changes nothing on a healthy one.
 
 A run reads these environment variables: `BAO_ADDR`, `BAO_CACERT`, `BAO_TOKEN`, `TOFU_INVENTORY_PATH` and `TOFU_INVENTORY_S3_URI`.
 The token needs read and create or update on the profile's document; the role stops when it lacks them.
