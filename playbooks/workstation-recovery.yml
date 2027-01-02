@@ -29,6 +29,13 @@
       when: "'mac-primary-serving' in (item.value.roles | default([]))"
       changed_when: false
 
+    # A play on an empty group is skipped and the run still ends green.
+    - name: Require the workstation
+      ansible.builtin.assert:
+        that: groups['workstation_recovery'] | default([]) | length > 0
+        fail_msg: The published inventory has no workstation with the role mac-primary-serving.
+        quiet: true
+
     # The inventory loader pins host keys before this host exists. The file is the
     # run's own, so the pin is written in check mode too and changes no host.
     - name: Pin the host key of the workstation
@@ -39,7 +46,7 @@
         state: present
       check_mode: false
       changed_when: false
-      loop: "{{ groups['workstation_recovery'] | default([]) }}"
+      loop: "{{ groups['workstation_recovery'] }}"
       when: lookup('env', 'SSH_KNOWN_HOSTS_FILE') | length > 0
 
 - name: Recover program starts
